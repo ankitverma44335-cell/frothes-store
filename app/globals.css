@@ -365,6 +365,23 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Mobile account and bottom navigation */
+.account-drawer { z-index: 80; }
+.account-form { display: flex; flex-direction: column; gap: 15px; }
+.account-form label { display: flex; flex-direction: column; gap: 7px; color: #bca58a; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+.account-form input { min-height: 49px; padding: 0 14px; border: 1px solid #55483d; background: #161616; color: #f8f5ef; font: inherit; }
+.account-form .button-dark, .account-form .button-light { width: 100%; justify-content: center; min-height: 49px; }
+.account-link, .account-shortcut { display: flex; justify-content: space-between; width: 100%; padding: 16px 0; border: 0; border-bottom: 1px solid #40382f; background: transparent; color: #d7b77f; cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.account-note { padding: 14px 0 22px; border-bottom: 1px solid #40382f; color: #91877d; font-size: 10px; line-height: 1.6; }
+.mobile-bottom-nav { display: none; }
+@media (max-width: 600px) {
+  .mobile-bottom-nav { position: fixed; z-index: 60; right: 0; bottom: 0; left: 0; min-height: 64px; display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); background: rgba(23,22,21,.98); border-top: 1px solid #4e453c; }
+  .mobile-bottom-nav a, .mobile-bottom-nav button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; background: transparent; color: #e5ded4; cursor: pointer; font: 18px Georgia, serif; }
+  .mobile-bottom-nav span { color: #b0a79e; font: 8px Arial, sans-serif; letter-spacing: .35px; }
+  .mobile-bottom-nav b { position: absolute; top: 9px; right: 23%; min-width: 14px; padding: 2px 4px; border-radius: 99px; background: #d5b27b; color: #1c1917; font: 8px Arial, sans-serif; }
+  body { padding-bottom: 65px; }
+}
 .atelier-rack-section { padding: 75px 8.3% 66px; overflow: hidden; background: #141416; color: #f2eee7; }
 .atelier-rack-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 17px; }
 .atelier-rack-heading .eyebrow { color: #bca58a; }
