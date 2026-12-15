@@ -69,7 +69,8 @@ const groups = ["All", "Men", "Women", "Kids"] as const;
 const collections = ["All", "STREET", "PREMIUM"] as const;
 const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 const FROTHES_MARKUP = 300;
-const sellingPrice = (product: Product) => product.price + FROTHES_MARKUP;
+const FROTHES_PRICE_CAP = 1199;
+const sellingPrice = (product: Product) => Math.min(product.price + FROTHES_MARKUP, FROTHES_PRICE_CAP);
 const sizesByGroup: Record<Department, string[]> = {
   Women: ["XS", "S", "M", "L", "XL", "XXL"],
   Men: ["S", "M", "L", "XL", "XXL", "3XL"],

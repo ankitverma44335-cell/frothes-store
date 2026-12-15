@@ -24,7 +24,9 @@ button { color: inherit; font: inherit; }
 .hero h1 em, .manifesto em, .editorial-banner h2 em { font-family: Georgia, serif; font-weight: 400; }
 .hero-text { max-width: 355px; margin: 0; font-size: 14px; line-height: 1.8; color: #656961; }
 .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 29px; }
-.button-dark, .button-light { min-width: 162px; display: inline-flex; justify-content: space-between; align-items: center; padding: 15px 17px; background: var(--ink); color: white; font-size: 9px; font-weight: 700; letter-spacing: 1.15px; transition: background .2s, color .2s; }
+.button-dark, .button-light { min-width: 162px; display: inline-flex; justify-content: space-between; align-items: center; padding: 15px 17px; border: 1px solid transparent; border-radius: 8px; background: linear-gradient(135deg, #33271f, #1c1816); color: #fffaf1; font-size: 9px; font-weight: 700; letter-spacing: 1.15px; box-shadow: 0 8px 20px rgba(48,36,31,.15); transition: transform .2s, box-shadow .2s, background .2s, color .2s; }
+.button-dark:hover, .button-light:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(48,36,31,.22); }
+.button-dark:active, .button-light:active { transform: translateY(0) scale(.98); }
 .button-dark:hover { background: #53604a; }
 .text-link { font-size: 9px; letter-spacing: 1.1px; font-weight: 700; border-bottom: 1px solid #a6a99f; padding-bottom: 6px; }
 .text-link span { margin-left: 8px; }
@@ -53,13 +55,15 @@ button { color: inherit; font: inherit; }
 .product-card:hover .product-image img { transform: scale(1.055); }
 .product-image.sand { background: #ddd7c9; }.product-image.stone { background: #e5e2d9; }.product-image.olive { background: #dce0d4; }.product-image.blue { background: #d7dfe0; }.product-image.cocoa { background: #dfd2c7; }.product-image.cream { background: #e8e4d8; }
 .product-label { position: absolute; top: 12px; left: 12px; background: var(--paper); padding: 8px 9px; font-size: 8px; font-weight: 700; letter-spacing: .8px; }
-.quick-add { position: absolute; right: 12px; bottom: 12px; border: 0; border-radius: 50%; width: 36px; height: 36px; background: var(--paper); cursor: pointer; font-size: 21px; transition: background .2s, color .2s; }
+.quick-add { position: absolute; right: 12px; bottom: 12px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; width: 40px; height: 40px; background: rgba(248,245,239,.95); color: #30241f; cursor: pointer; font-size: 22px; box-shadow: 0 7px 18px rgba(20,16,13,.18); transition: transform .2s, background .2s, color .2s; }
+.quick-add:hover { transform: scale(1.08) rotate(90deg); background: #d9b77f; color: #241b16; }
 .quick-add:hover { background: var(--ink); color: white; }
 .product-meta { display: flex; align-items: start; justify-content: space-between; gap: 8px; padding: 16px 0 10px; }
 .product-meta h3 { margin: 0; font-size: 12px; font-weight: 700; }
 .product-meta p { margin: 6px 0 0; color: #85877f; font-size: 10px; }
 .product-price { white-space: nowrap; font-size: 11px; font-weight: 700; }
-.add-button { width: 100%; padding: 12px 0; display: flex; justify-content: space-between; border: 0; border-bottom: 1px solid #c9cbc3; background: transparent; cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-align: left; transition: border-color .2s; }
+.add-button { width: 100%; margin-top: 8px; padding: 13px 15px; display: flex; justify-content: space-between; border: 1px solid #cdb184; border-radius: 8px; background: linear-gradient(135deg, #ead4ac, #cda96e); color: #2d211a; cursor: pointer; font-size: 9px; font-weight: 800; letter-spacing: 1.2px; text-align: left; box-shadow: 0 7px 16px rgba(160,121,67,.13); transition: transform .2s, box-shadow .2s, filter .2s; }
+.add-button:hover { transform: translateY(-2px); filter: saturate(1.08); box-shadow: 0 11px 22px rgba(160,121,67,.22); }
 .add-button:hover { border-color: var(--ink); }
 .add-button span { font-size: 14px; }
 .manifesto { min-height: 240px; padding: 36px 9%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #e8e9df; }
