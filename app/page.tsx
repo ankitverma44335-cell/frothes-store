@@ -173,7 +173,7 @@ export default function Home() {
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="FROTHES home">FROTHES<span> / FROTHES</span></a>
         <nav className="main-nav" aria-label="Shop categories"><a href="#shop" onClick={() => { setActiveGroup("Men"); setActiveCollection("All"); }}>MEN</a><a href="#shop" onClick={() => { setActiveGroup("Women"); setActiveCollection("All"); }}>WOMEN</a><a href="#shop" onClick={() => { setActiveGroup("Kids"); setActiveCollection("All"); }}>KIDS</a><a href="#shop" onClick={() => { setActiveGroup("All"); setActiveCollection("STREET"); }}>STREET</a><a href="#shop" onClick={() => { setActiveGroup("All"); setActiveCollection("PREMIUM"); }}>PREMIUM</a></nav>
-        <button className="bag-link" onClick={() => { setBagOpen(true); setCheckoutOpen(false); }}>BAG <span>({cartCount.toString().padStart(2, "0")})</span></button>
+        <button className="account-header-link" onClick={() => { setAccountOpen(true); setBagOpen(false); setCheckoutOpen(false); }}>ACCOUNT</button><button className="bag-link" onClick={() => { setBagOpen(true); setCheckoutOpen(false); }}>BAG <span>({cartCount.toString().padStart(2, "0")})</span></button>
       </header>
 
       <section className="hero hero-noir">
