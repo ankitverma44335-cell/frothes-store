@@ -230,6 +230,7 @@ export default function Home() {
       {(bagOpen || checkoutOpen || accountOpen) && <div className="drawer-backdrop" onClick={() => { setBagOpen(false); setCheckoutOpen(false); setAccountOpen(false); }} />}
       <nav className="mobile-bottom-nav" aria-label="Mobile navigation"><a href="#top">⌂<span>Home</span></a><a href="#shop">▣<span>Shop</span></a><button onClick={() => { setWishlistOnly(true); document.querySelector("#shop")?.scrollIntoView({ behavior: "smooth" }); }}>♡<span>Wishlist</span></button><button onClick={() => { setAccountOpen(true); setBagOpen(false); setCheckoutOpen(false); }}>♙<span>Account</span></button><button onClick={() => { setBagOpen(true); setAccountOpen(false); setCheckoutOpen(false); }}>▢<span>Cart</span><b>{cartCount}</b></button></nav>
       {notice && <div className="toast" role="status">✓ &nbsp; {notice}</div>}
+      <section className="peachworlds-section" aria-labelledby="peachworlds-title"><div className="peachworlds-heading"><div><p className="eyebrow">FROTHES / 3D ATELIER</p><h2 id="peachworlds-title">Step inside<br /><em>the world.</em></h2></div><a className="peachworlds-link" href="https://shrewd-eg65vgdv.peachweb.site/" target="_blank" rel="noreferrer">OPEN FULL EXPERIENCE ↗</a></div><div className="peachworlds-frame"><iframe src="https://shrewd-eg65vgdv.peachweb.site/" title="FROTHES interactive 3D atelier" loading="lazy" allow="fullscreen; autoplay" /></div></section>
     </main>
   );
 }
