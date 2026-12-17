@@ -8,7 +8,7 @@ type Product = { id: string; name: string; group: Department; detail: string; pr
 type CartItem = { product: Product; size: string; color: string; quantity: number };
 
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=85`;
-const products: Product[] = [
+const allProducts: Product[] = [
   { id: "w-tee", name: "Everyday Boxy Tee", group: "Women", detail: "Soft cotton · Relaxed fit", price: 899, image: photo("photo-1521572163474-6864f9cf17ab"), badge: "BESTSELLER" },
   { id: "w-denim", name: "Easy Wide-Leg Denim", group: "Women", detail: "Washed indigo · High rise", price: 2199, image: photo("photo-1541099649105-f69ad21f3246"), badge: "NEW", sizes: ["26", "28", "30", "32", "34", "36"] },
   { id: "w-dress", name: "Sunday Midi Dress", group: "Women", detail: "Lightweight cotton · Midi", price: 1799, image: photo("photo-1515886657613-9f3515b0c78f") },
@@ -65,7 +65,8 @@ const products: Product[] = [
   { id: "k-set", name: "Playground Tee & Shorts Set", group: "Kids", detail: "Matching two-piece · Cotton", price: 899, image: photo("photo-1503919005314-30d93d07d823"), sizes: ["2–3Y", "4–5Y", "6–7Y", "8–9Y", "10–11Y", "12–13Y"] },
 ];
 
-const groups = ["All", "Men", "Women", "Kids"] as const;
+const products = allProducts.filter((product) => product.group === "Men");
+const groups = ["All", "Men"] as const;
 const collections = ["All", "STREET", "PREMIUM"] as const;
 const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 const FROTHES_MARKUP = 300;
@@ -115,7 +116,7 @@ function ProductCard({ product, onAdd, onWishlist, wishlisted, onSizeGuide }: { 
 }
 
 export default function Home() {
-  const [activeGroup, setActiveGroup] = useState<(typeof groups)[number]>("All");
+  const [activeGroup, setActiveGroup] = useState<"All" | Department>("All");
   const [activeCollection, setActiveCollection] = useState<(typeof collections)[number]>("All");
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -187,26 +188,24 @@ export default function Home() {
 
 
       <section className="department-chooser" aria-label="Shop by department">
-        <div className="chooser-heading"><div><p className="eyebrow">FROSTORA · MADE FOR EVERY GENERATION</p><h2>One store. <em>Every style.</em></h2><p className="chooser-intro">Everyday fits, standout layers and little favourites for the whole family.</p></div><a className="chooser-shop-link" href="#shop" onClick={() => { setActiveGroup("All"); setActiveCollection("All"); setSearch(""); }}>SHOP ALL {products.length} STYLES <span>↘</span></a></div>
+        <div className="chooser-heading"><div><p className="eyebrow">FROTHES · MADE FOR MEN</p><h2>One store. <em>Every fit.</em></h2><p className="chooser-intro">Street-ready layers, everyday essentials and premium menswear.</p></div><a className="chooser-shop-link" href="#shop" onClick={() => { setActiveGroup("All"); setActiveCollection("All"); setSearch(""); }}>SHOP ALL {products.length} STYLES <span>↘</span></a></div>
         <div className="department-grid">{([
           { name: "Men", image: photo("photo-1515886657613-9f3515b0c78f"), note: "THE EVERYDAY EDIT" },
-          { name: "Women", image: photo("photo-1539109136881-3be0616acf4b"), note: "DRESS YOUR WAY" },
-          { name: "Kids", image: photo("photo-1503919005314-30d93d07d823"), note: "LITTLE BIG ENERGY" },
         ] as const).map((department, index) => <a className={`department-card department-${department.name.toLowerCase()}`} href="#shop" key={department.name} onClick={() => { setActiveGroup(department.name); setActiveCollection("All"); setSearch(""); }}><img src={department.image} alt={`${department.name} clothing`} loading={index === 0 ? "eager" : "lazy"} /><span className="department-shade" /><span className="department-card-copy"><small>0{index + 1} / {products.filter((product) => product.group === department.name).length} STYLES</small><strong>{department.name}</strong><span>{department.note} <b>↗</b></span></span></a>)}</div>
       </section>
 
       <div className="ticker"><div>YOUR STYLE, YOUR WAY <span>✳</span> STREET ENERGY <span>✳</span> PREMIUM FOREVER PIECES <span>✳</span> LITTLE BIG ENERGY <span>✳</span> YOUR STYLE, YOUR WAY <span>✳</span></div></div>
 
       <section id="shop" className="collection-section store-section">
-        <div className="section-heading"><div><p className="eyebrow">THE FROSTORA STORE</p><h2>Find your fit.</h2></div><p className="section-description">18 Men · 18 Women · 18 Kids. Shop STREET energy or the considered PREMIUM edit.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">THE FROTHES MEN'S STORE</p><h2>Find your fit.</h2></div><p className="section-description">18 men’s styles. Shop STREET energy or the considered PREMIUM edit.</p></div>
         <div className="store-controls"><div className="department-tabs" aria-label="Filter by department">{groups.map((group) => <button key={group} className={activeGroup === group ? "active" : ""} onClick={() => { setActiveGroup(group); setWishlistOnly(false); }}>{group === "All" ? `ALL (${products.length})` : `${group.toUpperCase()} (${products.filter((product) => product.group === group).length})`}</button>)}</div><div className="collection-tabs" aria-label="Filter by collection">{collections.map((collection) => <button key={collection} className={!wishlistOnly && activeCollection === collection ? "active" : ""} onClick={() => { setActiveCollection(collection); setWishlistOnly(false); }}>{collection}</button>)}<button className={wishlistOnly ? "active" : ""} onClick={() => setWishlistOnly((value) => !value)}>♡ SAVED ({wishlist.length})</button></div><label className="search-box"><span>⌕</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search the store" aria-label="Search products" /></label></div>
-        <div className="catalog-caption"><span>{visibleProducts.length} STYLES TO EXPLORE</span><span>{activeGroup === "All" ? "18 MEN · 18 WOMEN · 18 KIDS" : `${activeGroup.toUpperCase()} EDIT`} · SAMPLE INR PRICES + ₹300</span></div>
+        <div className="catalog-caption"><span>{visibleProducts.length} STYLES TO EXPLORE</span><span>{activeGroup === "All" ? "MEN'S EDIT" : `${activeGroup.toUpperCase()} EDIT`} · SAMPLE INR PRICES + ₹300</span></div>
         {visibleProducts.length ? <div className="product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={addToBag} onWishlist={toggleWishlist} wishlisted={wishlist.includes(product.id)} onSizeGuide={setSizeGuide} />)}</div> : <p className="empty-results">{wishlistOnly ? "No saved pieces yet. Tap ♡ on a product to keep it here." : "No pieces match that search yet. Try another name or category."}</p>}
       </section>
 
-      <section className="look-section" id="style-ideas"><div className="help-section-heading"><p className="eyebrow">STYLE IT YOUR WAY</p><h2>Complete the look.</h2><p>Pick a piece, then add a matching favourite from the store.</p></div><div className="look-grid">{[["Street layers", "m-tee", "m-jacket"], ["Weekend easy", "w-tee", "w-denim"], ["Little occasion", "k-shirt", "e-dress"]].map(([title, firstId, secondId]) => { const first = products.find((item) => item.id === firstId)!; const second = products.find((item) => item.id === secondId)!; return <article className="look-card" key={title}><div><span>THE STYLE NOTE</span><h3>{title}</h3><p>{first.name} + {second.name}</p></div><button onClick={() => { addToBag(first, (first.sizes ?? sizesByGroup[first.group])[0], colorsFor(first)[0].name); addToBag(second, (second.sizes ?? sizesByGroup[second.group])[0], colorsFor(second)[0].name); }}>ADD BOTH · {money(sellingPrice(first) + sellingPrice(second))} ↗</button></article>; })}</div></section>
+      <section className="look-section" id="style-ideas"><div className="help-section-heading"><p className="eyebrow">STYLE IT YOUR WAY</p><h2>Complete the look.</h2><p>Pick a piece, then add a matching favourite from the men’s store.</p></div><div className="look-grid">{[["Street layers", "m-tee", "m-jacket"], ["Weekend easy", "m-shirt", "m-overshirt"], ["Smart casual", "m-polo", "m-chino"]].map(([title, firstId, secondId]) => { const first = products.find((item) => item.id === firstId)!; const second = products.find((item) => item.id === secondId)!; return <article className="look-card" key={title}><div><span>THE STYLE NOTE</span><h3>{title}</h3><p>{first.name} + {second.name}</p></div><button onClick={() => { addToBag(first, (first.sizes ?? sizesByGroup[first.group])[0], colorsFor(first)[0].name); addToBag(second, (second.sizes ?? sizesByGroup[second.group])[0], colorsFor(second)[0].name); }}>ADD BOTH · {money(sellingPrice(first) + sellingPrice(second))} ↗</button></article>; })}</div></section>
 
-      <section className="style-ideas"><div><p className="eyebrow">A LITTLE INSPIRATION</p><h2>What’s the occasion?</h2><p>Browse a few easy starting points for your next outfit.</p></div><div className="idea-links"><button onClick={() => { setActiveGroup("All"); setActiveCollection("STREET"); setWishlistOnly(false); document.querySelector("#shop")?.scrollIntoView({ behavior: "smooth" }); }}>Streetwear & layers ↗</button><button onClick={() => { setActiveGroup("Women"); setActiveCollection("All"); setWishlistOnly(false); document.querySelector("#shop")?.scrollIntoView({ behavior: "smooth" }); }}>Everyday & occasion ↗</button><button onClick={() => { setActiveGroup("Kids"); setActiveCollection("All"); setWishlistOnly(false); document.querySelector("#shop")?.scrollIntoView({ behavior: "smooth" }); }}>Little day-out fits ↗</button></div></section>
+      <section className="style-ideas"><div><p className="eyebrow">A LITTLE INSPIRATION</p><h2>What’s the occasion?</h2><p>Browse easy starting points for your next men’s outfit.</p></div><div className="idea-links"><button onClick={() => { setActiveGroup("All"); setActiveCollection("STREET"); setWishlistOnly(false); document.querySelector("#shop")?.scrollIntoView({ behavior: "smooth" }); }}>Streetwear & layers ↗</button><button onClick={() => { setActiveGroup("All"); setActiveCollection("PREMIUM"); setWishlistOnly(false); document.querySelector("#shop")?.scrollIntoView({ behavior: "smooth" }); }}>Premium essentials ↗</button><button onClick={() => { setActiveGroup("Men"); setActiveCollection("All"); setWishlistOnly(false); document.querySelector("#shop")?.scrollIntoView({ behavior: "smooth" }); }}>Everyday men’s fits ↗</button></div></section>
 
       <section className="reviews-section"><div><p className="eyebrow">REAL PEOPLE, REAL FEEDBACK</p><h2>Customer reviews.</h2><p>Verified reviews will show up here after real purchases. We haven’t received any yet, so there are no ratings or customer photos to display.</p></div><span className="review-count">0 VERIFIED REVIEWS</span></section>
 
