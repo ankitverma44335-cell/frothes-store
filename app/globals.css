@@ -366,6 +366,14 @@ html { scroll-behavior: smooth; }
   .viewer-actions .button-dark { min-height: 46px; }
 }
 
+/* FROTHES is a men-only storefront. Keep legacy department links out of the UI. */
+.main-nav a:nth-child(2),
+.main-nav a:nth-child(3),
+.desktop-nav a:nth-child(2),
+.desktop-nav a:nth-child(3) {
+  display: none;
+}
+
 /* PeachWorlds atelier showcase: give the interactive board a real storefront presence. */
 .peachworlds-section {
   width: 100%;
