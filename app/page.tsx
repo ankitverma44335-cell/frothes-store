@@ -51,7 +51,7 @@ const allProducts: Product[] = [
   { id: "m-shacket", name: "Light Layer Shacket", group: "Men", detail: "Soft twill · Roomy layering fit", price: 2399, image: photo("photo-1551028719-00167b16eac5"), sizes: ["S", "M", "L", "XL", "XXL"] },
   { id: "m-shorts", name: "Easy Cotton Shorts", group: "Men", detail: "Pull-on waist · Weekend ready", price: 999, image: photo("photo-1591195853828-11db59a44f6b"), sizes: ["30", "32", "34", "36", "38", "40"] },
   { id: "m-thermal", name: "Warm Base-Layer Top", group: "Men", detail: "Soft stretch jersey · Long sleeve", price: 899, image: photo("photo-1556821840-3a63f95609a7"), sizes: ["S", "M", "L", "XL", "XXL"] },
-  { id: "m-kurta", name: "Classic Collar Kurta", group: "Men", detail: "Cotton blend · Festive essential", price: 1499, image: photo("photo-1610030469983-98e550d6193c"), sizes: ["S", "M", "L", "XL", "XXL", "3XL"] },
+  { id: "m-kurta", name: "Classic Collar Kurta", group: "Men", detail: "Cotton blend · Festive essential", price: 1499, image: photo("photo-1594938298603-c8148c4dae35"), sizes: ["S", "M", "L", "XL", "XXL", "3XL"] },
   { id: "m-knit", name: "Soft Touch Knit Sweater", group: "Men", detail: "Textured knit · Easy layering", price: 1999, image: photo("photo-1618354691373-d851c5c3a990"), sizes: ["S", "M", "L", "XL", "XXL"] },
   { id: "m-jogger", name: "Everyday Tapered Joggers", group: "Men", detail: "Stretch cotton · Drawstring waist", price: 1399, image: photo("photo-1552902865-b72c031ac5ea"), sizes: ["S", "M", "L", "XL", "XXL", "3XL"] },
   { id: "k-shirt", name: "Little Colour-Block Tee", group: "Kids", detail: "Gentle cotton · Everyday play", price: 549, image: photo("photo-1503919005314-30d93d07d823"), sizes: ["2–3Y", "4–5Y", "6–7Y", "8–9Y", "10–11Y", "12–13Y"] },
